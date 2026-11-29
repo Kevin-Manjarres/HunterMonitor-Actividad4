@@ -60,15 +60,8 @@ def ejecutar_monitoreo(config):
         })
     return resultados
 
-import logging
-
-
-def registrar_logs(resultados, carpeta="logs"):
-    os.makedirs(carpeta, exist_ok=True)
-    ruta_log = os.path.join(carpeta, "hunter_monitor.log")
-    logging.basicConfig(filename=ruta_log, level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", encoding="utf-8")
-    logging.info("=== Inicio de ciclo de monitoreo ===")
-    for r in resultados:
-        msg = f"{r['nombre']} ({r['host']}) [{r['tipo']}] - {r['detalle']}"
-        logging.info(msg) if r["estado"] == "OK" else logging.warning(msg)
-    return ruta_log
+def filter_results(resultados, query):
+    q = query.strip().lower()
+    if not q:
+        return resultados
+    return [r for r in resultados if q in r["nombre"].lower() or q in r["host"].lower() or q in r["estado"].lower()]
