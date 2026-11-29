@@ -1,0 +1,23 @@
+{
+  "timeout": 2,
+  "equipos": [
+    {
+      "nombre": "Equipo Local Loopback",
+      "host": "127.0.0.1",
+      "tipo": "ping",
+      "puerto": null
+    },
+    {
+      "nombre": "Servidor SQL Local",
+      "host": "127.0.0.1",
+      "tipo": "tcp",
+      "puerto": 1433
+    },
+    {
+      "nombre": "DNS Publico",
+      "host": "8.8.8.8",
+      "tipo": "ping",
+      "puerto": null
+    }
+  ]
+}
