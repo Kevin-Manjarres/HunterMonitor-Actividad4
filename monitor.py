@@ -59,3 +59,9 @@ def ejecutar_monitoreo(config):
             "detalle": detalle
         })
     return resultados
+
+def filter_results(resultados, query):
+    q = query.strip().lower()
+    if not q:
+        return resultados
+    return [r for r in resultados if q in r["nombre"].lower() or q in r["host"].lower() or q in r["estado"].lower()]
