@@ -60,17 +60,8 @@ def ejecutar_monitoreo(config):
         })
     return resultados
 
-import csv
-import os
-
-
-def export_csv(resultados, carpeta="reports"):
-    os.makedirs(carpeta, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    ruta = os.path.join(carpeta, f"reporte_{timestamp}.csv")
-    campos = ["fecha", "nombre", "host", "tipo", "puerto", "estado", "detalle"]
-    with open(ruta, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=campos)
-        writer.writeheader()
-        writer.writerows(resultados)
-    return ruta
+def filter_results(resultados, query):
+    q = query.strip().lower()
+    if not q:
+        return resultados
+    return [r for r in resultados if q in r["nombre"].lower() or q in r["host"].lower() or q in r["estado"].lower()]
