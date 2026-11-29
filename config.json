@@ -14,10 +14,16 @@
       "puerto": 1433
     },
     {
-      "nombre": "DNS Publico",
+      "nombre": "DNS Publico Google",
       "host": "8.8.8.8",
       "tipo": "ping",
       "puerto": null
+    },
+    {
+      "nombre": "Servicio Web Seguro",
+      "host": "1.1.1.1",
+      "tipo": "tcp",
+      "puerto": 443
     }
   ]
 }
