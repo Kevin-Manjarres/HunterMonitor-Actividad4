@@ -1,7 +1,10 @@
+import csv
 import json
+import logging
+import os
+import platform
 import socket
 import subprocess
-import platform
 from datetime import datetime
 
 
@@ -81,3 +84,44 @@ def ejecutar_monitoreo(config):
             "detalle": detalle
         })
     return resultados
+
+
+def export_csv(resultados, carpeta="reports"):
+    os.makedirs(carpeta, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    ruta = os.path.join(carpeta, f"reporte_{timestamp}.csv")
+    campos = ["fecha", "nombre", "host", "tipo", "puerto", "estado", "detalle"]
+    with open(ruta, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=campos)
+        writer.writeheader()
+        writer.writerows(resultados)
+    return ruta
+
+
+def registrar_logs(resultados, carpeta="logs"):
+    os.makedirs(carpeta, exist_ok=True)
+    ruta_log = os.path.join(carpeta, "hunter_monitor.log")
+    logging.basicConfig(
+        filename=ruta_log,
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        encoding="utf-8"
+    )
+    logging.info("=== Inicio de ciclo de monitoreo ===")
+    for r in resultados:
+        msg = f"{r['nombre']} ({r['host']}) [{r['tipo']}] -> {r['estado']}: {r['detalle']}"
+        if r["estado"] == "OK":
+            logging.info(msg)
+        else:
+            logging.warning(msg)
+    return ruta_log
+
+
+def filter_results(resultados, query):
+    q = query.strip().lower()
+    if not q:
+        return resultados
+    return [
+        r for r in resultados
+        if q in r["nombre"].lower() or q in r["host"].lower() or q in r["estado"].lower()
+    ]
